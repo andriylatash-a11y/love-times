@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для моей любимой 💖</title>
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --text-color: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.2);
+            --card-hover-bg: rgba(255, 255, 255, 0.35);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #70a1ff 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            z-index: 2; /* Чтобы контент был поверх конфетти */
+        }
+
+        h1.reset-trigger {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.2s ease;
+        }
+        h1.reset-trigger:active {
+            transform: scale(0.95);
+        }
+
+        .timer-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 25px 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .time-block {
+            flex: 1;
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: block;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .time-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .surprise-container {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: none;
+            animation: pulse 2s infinite;
+        }
+
+        .coupons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .coupon-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 18px;
+            padding: 25px 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .coupon-card:hover {
+            transform: translateY(-5px);
+            background: var(--card-hover-bg);
+            border-color: #ffffff;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .coupon-card.activated {
+            background: rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .coupon-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .coupon-card strong {
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .coupon-card .status {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-top: 12px;
+            display: inline-block;
+        }
+
+        .coupon-card.activated .status {
+            background: #2ed573;
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(46, 213, 115, 0.4);
+        }
+
+        /* Кастомные встроенные легкие конфетти */
+        .confetti-particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .sub-title {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            margin-top: -10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="reset-trigger" onclick="resetCoupons()">Мы вместе уже:</h1>
+    
+    <div class="timer-container">
+        <div class="timer">
+            <div class="time-block">
+                <span class="time-value" id="days">00</span>
+                <span class="time-label">Дней</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="hours">00</span>
+                <span class="time-label">Часов</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="minutes">00</span>
+                <span class="time-label">Минут</span>
+            </div>
+            <div class="time-block">
+                <span class="time-value" id="seconds">00</span>
+                <span class="time-label">Секунд</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="surprise-container" id="surprise-block">
+        <h2 style="margin: 0 0 10px 0;">🎉 Ура! Сегодня ровно <span id="surprise-days">0</span> дн. как мы вместе!</h2>
+        <p id="surprise-text" style="margin: 0; font-size: 1.1rem; font-style: italic;"></p>
+    </div>
+
+    <h2 style="margin-top: 35px; text-shadow: 0 2px 5px rgba(0,0,0,0.1);">Твои интерактивные купоны:</h2>
+    <p class="sub-title">Нажми на купон, чтобы предъявить его мне</p>
+    
+    <div class="coupons-grid">
+        <div class="coupon-card" id="coupon-kiss" onclick="activateCoupon('coupon-kiss')">
+            <span class="icon">💋</span>
+            <strong>Сладкий поцелуй</strong>
+            <span class="status" id="status-coupon-kiss">Доступен</span>
+        </div>
+        <div class="coupon-card" id="coupon-hug" onclick="activateCoupon('coupon-hug')">
+            <span class="icon">🤗</span>
+            <strong>Крепкие обнимашки</strong>
+            <span class="status" id="status-coupon-hug">Доступен</span>
+        </div>
+        <div class="coupon-card" id="coupon-walk" onclick="activateCoupon('coupon-walk')">
+            <span class="icon">🌳</span>
+            <strong>Прогулка вместе</strong>
+            <span class="status" id="status-coupon-walk">Доступен</span>
+        </div>
+        <div class="coupon-card" id="coupon-massage" onclick="activateCoupon('coupon-massage')">
+            <span class="icon">🐾</span>
+            <strong>Массаж лапок</strong>
+            <span class="status" id="status-coupon-massage">Доступен</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const START_DATE = new Date('2026-05-06T15:58:00'); 
+
+    const wishes = [
+        "Пусть наши отношения с каждым днем становятся только крепче! Люблю тебя! ❤️",
+        "Ты — самое лучшее, что случилось со мной. Спасибо за каждый день вместе! ✨",
+        "Хочу проживать с тобой каждые 24 часа этой жизни. Ты мое солнышко! ☀️",
+        "Каждый день с тобой — это отдельный вид счастья. Безумно люблю! 🥰",
+        "С каждым днем моя любовь к тебе только растет. Спасибо за твою теплоту! 🌹"
+    ];
+
+    let lastCelebratedDay = -1;
+
+    // Встроенный сверхлегкий движок конфетти без внешних библиотек
+    function NativeConfetti(count) {
+        const colors = ['#ff4757', '#ff6b81', '#ff758c', '#ffffff', '#eccc68', '#70a1ff'];
+        for (let i = 0; i < count; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('confetti-particle');
+            
+            // Случайные параметры для каждого кусочка
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 2 + 2) + 's'; 
+            particle.style.animationDelay = (Math.random() * 0.5) + 's';
+            particle.style.width = particle.style.height = (Math.random() * 6 + 6) + 'px';
+            
+            document.body.appendChild(particle);
+            
+            // Удаляем элемент после завершения анимации
+            setTimeout(() => { particle.remove(); }, 2500);
+        }
+    }
+
+    function updateTimer() {
+        const now = new Date();
+        const diff = now - START_DATE;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('days').innerText = String(days).padStart(2, '0');
+        document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+
+        if (days > 0 && hours === 0) {
+            if (lastCelebratedDay !== days) {
+                triggerSurprise(days);
+                lastCelebratedDay = days;
+            }
+        } else if (days > 0 && lastCelebratedDay === -1) {
+            showSurpriseBlock(days);
+        }
+    }
+
+    function showSurpriseBlock(dayCount) {
+        const surpriseBlock = document.getElementById('surprise-block');
+        const surpriseDays = document.getElementById('surprise-days');
+        const surpriseText = document.getElementById('surprise-text');
+
+        surpriseDays.innerText = dayCount;
+        surpriseText.innerText = wishes[dayCount % wishes.length];
+        surpriseBlock.style.display = 'block';
+    }
+
+    function triggerSurprise(dayCount) {
+        showSurpriseBlock(dayCount);
+        NativeConfetti(60); // Запуск встроенного дождя из конфетти
+    }
+
+    function activateCoupon(id) {
+        const card = document.getElementById(id);
+        if (card.classList.contains('activated')) return;
+
+        card.classList.add('activated');
+        document.getElementById('status-' + id).innerText = '✅ Использован!';
+        localStorage.setItem(id, 'activated');
+
+        NativeConfetti(25);
+    }
+
+    function loadSavedCoupons() {
+        const couponIds = ['coupon-kiss', 'coupon-hug', 'coupon-walk', 'coupon-massage'];
+        couponIds.forEach(id => {
+            if (localStorage.getItem(id) === 'activated') {
+                const card = document.getElementById(id);
+                card.classList.add('activated');
+                document.getElementById('status-' + id).innerText = '✅ Использован!';
+            }
+        });
+    }
+
+    function resetCoupons() {
+        const couponIds = ['coupon-kiss', 'coupon-hug', 'coupon-walk', 'coupon-massage'];
+        couponIds.forEach(id => {
+            localStorage.removeItem(id);
+            const card = document.getElementById(id);
+            card.classList.remove('activated');
+            document.getElementById('status-' + id).innerText = 'Доступен';
+        });
+        NativeConfetti(20);
+    }
+
+    window.onload = loadSavedCoupons;
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+</body>
+</html>
